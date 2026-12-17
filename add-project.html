@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>إضافة مشروع جديد | MAHER LAB</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+</head>
+<body>
+  <header class="tool-head"><div class="container">
+    <p><a href="index.html#projects">&rarr; العودة إلى الموقع</a></p>
+    <h1>إضافة مشروع جديد</h1>
+    <p>املأ البيانات وانسخ الكود الناتج إلى ملف <b dir="ltr">assets/projects.js</b> داخل القائمة، ثم ارفع التعديل.</p>
+  </div></header>
+  <main class="container"><div class="panel adder">
+    <label>اسم المشروع<input type="text" id="t" placeholder="مثال: حاسبة القرض"></label>
+    <label>وصف مختصر<textarea id="d" rows="3"></textarea></label>
+    <label>التصنيف<input type="text" id="c" placeholder="مثال: مالية"></label>
+    <label>الوسوم (افصل بينها بفاصلة)<input type="text" id="g" placeholder="ميزانية, ادخار"></label>
+    <label>الحالة<select id="s"><option>متاح</option><option>قيد التطوير</option></select></label>
+    <label>مسار صفحة المشروع<input type="text" id="u" dir="ltr" placeholder="projects/my-project/index.html"></label>
+    <label>رابط الكود (اختياري)<input type="text" id="r" dir="ltr" placeholder="https://github.com/..."></label>
+    <div class="tools"><button class="btn primary" id="gen" type="button">توليد الكود</button><button class="btn" id="copy" type="button">نسخ</button></div>
+    <pre class="out" id="out">// سيظهر الكود هنا</pre>
+    <p class="muted small">خطوات النشر: 1) أنشئ مجلد المشروع داخل projects/ وضع فيه index.html. 2) الصق الكود في projects.js (بعد فاصلة). 3) ارفع الملفات.</p>
+  </div></main>
+  <script>
+    const $=id=>document.getElementById(id), q=s=>JSON.stringify(s);
+    $('gen').onclick=()=>{
+      const tags=$('g').value.split(/[,،]/).map(x=>x.trim()).filter(Boolean);
+      $('out').textContent='  ,{\n    title: '+q($('t').value)+',\n    description: '+q($('d').value)+',\n    category: '+q($('c').value||'عام')+',\n    tags: '+q(tags)+',\n    status: '+q($('s').value)+',\n    url: '+q($('u').value)+',\n    repo: '+q($('r').value)+'\n  }';
+    };
+    $('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('out').textContent);$('copy').textContent='تم النسخ';}catch(e){}};
+  </script>
+</body>
+</html>

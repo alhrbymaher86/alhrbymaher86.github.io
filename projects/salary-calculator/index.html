@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>حاسبة توزيع الراتب | MAHER LAB</title>
+  <meta name="theme-color" content="#0B1F3A">
+  <link rel="stylesheet" href="../../assets/style.css">
+  <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+</head>
+<body>
+  <header class="tool-head">
+    <div class="container">
+      <p><a href="../../index.html#projects">&rarr; العودة إلى موقع MAHER LAB</a></p>
+      <h1>حاسبة توزيع الراتب</h1>
+      <p>الخانات الصفراء للإدخال: اكتب الراتب والنسب والمبالغ، وتُحسب النسبة والمتبقي تلقائياً. تُحفظ بياناتك في متصفحك فقط.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="tabs"><a class="on" href="index.html" aria-current="page">الحاسبة</a><a href="../timeline/index.html">المخطط الزمني</a></div>
+
+    <section class="panel">
+      <div class="salary-row">
+        <label class="f">الراتب الإجمالي <input type="number" id="salary" min="0" step="any" inputmode="decimal" placeholder="0"></label>
+        <label class="f">نسبة بنود المصاريف % <input type="number" id="p-exp" min="0" max="100" step="any" value="70"></label>
+        <label class="f">نسبة الادخار والاستثمار % <input type="number" id="p-sav" min="0" max="100" step="any" value="20"></label>
+        <label class="f">نسبة سداد الديون % <input type="number" id="p-debt" min="0" max="100" step="any" value="10"></label>
+      </div>
+      <div class="tiles">
+        <div class="tile"><small>المتبقي من الراتب بعد كل المبالغ</small><b id="s-left">0.00</b></div>
+        <div class="tile"><small>حصة المصاريف</small><b id="s-exp">0.00</b></div>
+        <div class="tile"><small>حصة الادخار والاستثمار</small><b id="s-sav">0.00</b></div>
+        <div class="tile"><small>حصة سداد الديون</small><b id="s-debt">0.00</b></div>
+      </div>
+      <div id="pctStatus" class="status-msg ok"></div>
+    </section>
+
+    <section class="cols" id="cols"></section>
+
+    <section class="panel">
+      <h2 class="sec-title">حفظ هذا الشهر في المخطط الزمني</h2>
+      <div class="save-box">
+        <label class="f">الشهر <input type="month" id="saveMonth" placeholder="2026-11"></label>
+        <button class="btn primary" id="saveTl" type="button">حفظ هذا الشهر</button>
+        <a class="btn" href="../timeline/index.html">فتح المخطط الزمني</a>
+      </div>
+      <p class="hint">يُنقل الراتب ومجاميع المصاريف والادخار والديون. تُحتسب إيداعات الطوارئ والاستثمار من البنود التي يحتوي اسمها كلمة «طوارئ» أو «استثمار».</p>
+      <p class="save-msg" id="saveMsg" role="status"></p>
+    </section>
+
+    <div class="tools panel">
+      <button class="btn" id="reset" type="button">إعادة الضبط</button>
+      <button class="btn" onclick="window.print()" type="button">طباعة</button>
+    </div>
+  </main>
+
+  <footer class="site-footer"><div class="container foot"><span class="foot-logo"><img src="../../assets/logo.jpg" alt="شعار MAHER LAB ثلاثي الأبعاد: حرف M مع دورق مخبري" width="170" height="129"></span><span class="foot-text">&copy; <span id="year"></span> MAHER LAB<small>Build. Simplify. Improve.</small></span></div></footer>
+  <script src="calculator.js"></script>
+</body>
+</html>
