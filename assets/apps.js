@@ -12,7 +12,7 @@
   var APPS = [
     {
       id: 'mizan',
-      name: 'ميزان',
+      name: 'ميزان Mizan',
       nameEn: 'Mizan',
       tagline: 'أموالك تحت سيطرتك',
       short: 'وزّع راتبك بقاعدة 70/20/10، واحفظ أشهرك، وتابع صندوق الطوارئ والاستثمار وسداد الديون.',
@@ -21,9 +21,16 @@
       status: 'soon',            // soon = قريباً | live = متاح
       stores: { android: '', ios: '' },
       icon: 'assets/apps/mizan/icon.png',
-      page: 'apps/mizan/',
-      privacy: 'apps/mizan/privacy/',
-      webVersion: 'projects/salary-calculator/index.html',
+      page: 'apps/mizan/index.html',
+      privacy: 'apps/mizan/privacy/index.html',
+      support: 'apps/mizan/support/index.html',
+      webVersion: 'apps/mizan/app/index.html',
+      /* لقطات تظهر في نافذة «مثال توضيحي» في الصفحة الرئيسية. أضف لكل تطبيق جديد لقطاته وشرحاً قصيراً لكل لقطة */
+      shots: [
+        { img: 'assets/apps/mizan/shots/calc.jpg',   cap: 'تُحسب النسبة والمتبقي تلقائياً' },
+        { img: 'assets/apps/mizan/shots/months.jpg', cap: 'احفظ كل شهر وتابع ملخص سنتك' },
+        { img: 'assets/apps/mizan/shots/goals.jpg',  cap: 'تابع صندوق الطوارئ وأهدافك خطوة بخطوة' }
+      ],
       colors: { brand: '#4A1B7E', dark: '#2E0B52', gold: '#D4A843', goldLight: '#F5DC8F', bg: '#F7F4FC' }
     }
   ];
@@ -59,26 +66,34 @@
       c.innerHTML =
         '<a class="app-card-top" href="' + base + app.page + '" aria-label="تفاصيل تطبيق ' + app.name + '">' +
           '<img class="app-ico" src="' + base + app.icon + '" alt="أيقونة تطبيق ' + app.name + '" width="72" height="72" loading="lazy">' +
-          '<div><h3>' + app.name + ' <span class="en">' + app.nameEn + '</span></h3><p class="a-tag">' + app.tagline + '</p></div>' +
+          '<div><h3>' + app.name + '</h3><p class="a-tag">' + app.tagline + '</p></div>' +
         '</a>' +
         '<p class="app-desc">' + app.short + '</p>' +
         '<div class="a-chips">' + badge + app.platforms.map(function (p) { return '<span class="a-chip">' + plat(p) + '</span>'; }).join('') + '<span class="a-chip">' + app.price + '</span></div>';
       c.appendChild(storeButtons(app, base));
-      var more = el('a', 'btn gold-btn app-more', 'تفاصيل التطبيق'); more.href = base + app.page; c.appendChild(more);
+      var acts = el('div', 'app-actions');
+      if (app.webVersion) { var tryb = el('a', 'btn gold-btn app-try', 'ادخل وجرّب <span aria-hidden="true">&larr;</span>'); tryb.href = base + app.webVersion; acts.appendChild(tryb); }
+      var more = el('a', 'btn app-more', 'تفاصيل التطبيق'); more.href = base + app.page; acts.appendChild(more);
+      c.appendChild(acts);
       target.appendChild(c);
     });
   }
 
   /* هيكل مشترك للصفحات الداخلية (رأس + تذييل) */
-  function shell(base) {
+  function shell(base, appId) {
+    var A = appId ? byId(appId) : null;
+    var supUrl = A && A.support ? base + A.support : base + 'support/index.html';
+    var prvUrl = A ? base + A.privacy : base + 'privacy/index.html';
+    var supTxt = A ? 'دعم ' + A.name : 'الدعم';
+    var prvTxt = A ? 'خصوصية ' + A.name : 'سياسة الخصوصية';
     var h = document.getElementById('site-header');
     if (h) h.innerHTML =
       '<header class="s-header"><div class="s-wrap">' +
-      '<a class="s-brand" href="' + base + 'index.html"><img src="' + base + 'assets/logo.jpg" alt="شعار MAHER LAB" width="52" height="40"><span>MAHER LAB</span></a>' +
+      '<a class="s-brand" href="' + base + 'index.html"><span class="lanim" role="img" aria-label="MAHER LAB — Build. Simplify. Improve."><span class="lanim-in"><img class="lb-bg" src="' + base + 'assets/lb-bg.jpg" alt="" width="690" height="172"><span class="lb-g lb-ly lb-icon"><img src="' + base + 'assets/lb-icon.png" alt="" width="328" height="224"><img class="lb-hl lb-hl-icon" src="' + base + 'assets/lb-icon.png" alt="" width="328" height="224"></span><span class="lb-g lb-ly lb-text"><img src="' + base + 'assets/lb-text.png" alt="" width="328" height="224"><img class="lb-hl lb-hl-text" src="' + base + 'assets/lb-text.png" alt="" width="328" height="224"></span></span></span></a>' +
       '<nav class="s-nav" aria-label="التنقل الرئيسي">' +
         '<a href="' + base + 'index.html">الرئيسية</a>' +
-        '<a href="' + base + 'index.html#apps">تطبيقاتي</a>' +
-        '<a href="' + base + 'support/">الدعم</a>' +
+        '<a href="' + base + 'index.html#work">التطبيقات والمشاريع</a>' +
+        '<a href="' + base + 'support/index.html">الدعم</a>' +
       '</nav>' +
       '<button class="s-theme" id="sTheme" type="button" aria-label="تبديل الوضع الليلي">&#9680;</button>' +
       '</div></header>';
@@ -86,7 +101,7 @@
     if (f) f.innerHTML =
       '<footer class="s-footer"><div class="s-wrap s-foot">' +
       '<span>&copy; ' + new Date().getFullYear() + ' MAHER LAB. جميع الحقوق محفوظة.<small>Build. Simplify. Improve.</small></span>' +
-      '<span class="s-links"><a href="' + base + 'support/">الدعم</a><a href="' + base + 'apps/mizan/privacy/">خصوصية ميزان</a><a href="mailto:' + SITE.email + '">' + SITE.email + '</a></span>' +
+      '<span class="s-links"><a href="' + supUrl + '">' + supTxt + '</a><a href="' + prvUrl + '">' + prvTxt + '</a><a href="mailto:' + SITE.email + '">' + SITE.email + '</a></span>' +
       '</div></footer>';
     var b = document.getElementById('sTheme');
     if (b) b.addEventListener('click', function () {

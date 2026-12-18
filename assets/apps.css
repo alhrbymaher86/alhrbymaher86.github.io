@@ -158,3 +158,26 @@
   .phone .ph-body{padding:6px}
 }
 .app-card .store-btn b{font-size:14px;white-space:nowrap}.app-card .store-btn{padding:6px 10px;gap:8px}
+
+/* ===== تبويبات «التطبيقات والمشاريع» + بطاقة التطبيق ===== */
+.center-head{text-align:center;max-width:680px;margin-inline:auto}
+.tabs{display:flex;gap:6px;justify-content:center;background:var(--alt);border:1px solid var(--line);border-radius:16px;padding:6px;width:fit-content;max-width:100%;margin:0 auto 34px}
+.tab{appearance:none;border:0;background:transparent;color:var(--muted);font:inherit;font-weight:700;padding:10px 24px;border-radius:12px;cursor:pointer;transition:background .2s,color .2s,box-shadow .2s;white-space:nowrap}
+.tab:hover{color:var(--ink)}
+.tab.on{background:var(--navy);color:#fff;box-shadow:0 4px 14px rgba(11,31,58,.28)}
+html[data-theme=dark] .tab.on{background:var(--gold);color:#1a1200}
+.tab .t-ico{color:var(--gold);margin-inline-end:4px}.tab.on .t-ico{color:inherit}
+.tab-panel[hidden]{display:none}
+.tab-panel{animation:tabIn .35s ease}
+@keyframes tabIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.app-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:2px}
+.app-actions .btn{flex:1 1 140px;text-align:center;padding:11px 16px;text-decoration:none}
+.app-card .app-try{box-shadow:0 6px 16px rgba(224,165,38,.35)}
+.app-card .app-more{align-self:auto;border-color:var(--ab);color:var(--ab);background:transparent}
+html[data-theme=dark] .app-card .app-more{color:var(--agl,#F5DC8F);border-color:var(--agl,#F5DC8F)}
+.app-card{transition:transform .2s,box-shadow .2s}.app-card:hover{transform:translateY(-4px);box-shadow:0 14px 34px #0b1f3a24}
+@media(max-width:560px){.tab{padding:9px 14px;font-size:.92rem}.app-actions .btn{flex-basis:100%}}
+@media(prefers-reduced-motion:reduce){.tab-panel,.app-card{animation:none;transition:none}}
+.apps-grid{grid-template-columns:repeat(auto-fit,minmax(300px,430px));justify-content:center}
+@media(max-width:560px){.tabs{display:grid;grid-template-columns:1fr 1fr;width:100%;gap:4px}.tab{padding:10px 6px;font-size:.88rem;white-space:normal;line-height:1.35;text-align:center}.tab .t-ico{display:none}}
+.tab-panel>.small{text-align:center}

@@ -1,0 +1,37 @@
+/* نافذة المثال التوضيحي: هاتف بلقطات حقيقية + شرح متغيّر */
+.showcase{position:relative;display:flex;flex-direction:column;align-items:center;gap:14px;padding-top:6px}
+.sc-badge{position:absolute;top:-4px;inset-inline-end:4px;z-index:5;background:linear-gradient(135deg,#F5DC8F,#E8B94A);color:#2A1A00;font-weight:800;font-size:.95rem;padding:8px 16px;border-radius:14px;box-shadow:0 10px 26px rgba(0,0,0,.3);animation:float 7s ease-in-out infinite}
+.sc-phone{position:relative;width:min(290px,70vw);aspect-ratio:585/1140;border-radius:40px;padding:11px;background:linear-gradient(160deg,#3a2a5c,#120826);box-shadow:0 40px 80px rgba(0,0,0,.45),0 0 0 2px rgba(232,185,74,.5),0 0 60px rgba(109,63,192,.5);transform:rotate(-2deg);transition:transform .4s}
+.showcase:hover .sc-phone{transform:rotate(0) translateY(-4px)}
+.sc-notch{position:absolute;top:15px;left:50%;transform:translateX(-50%);width:70px;height:7px;border-radius:6px;background:#0b0418;z-index:3;opacity:.9}
+.sc-screen{position:relative;width:100%;height:100%;border-radius:30px;overflow:hidden;background:#fff}
+.sc-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;transform:scale(1.04);transition:opacity .7s ease,transform 1.2s ease}
+.sc-img.on{opacity:1;transform:scale(1)}
+.sc-bar{position:absolute;left:30px;right:30px;bottom:16px;height:3px;border-radius:3px;background:rgba(74,27,126,.18);overflow:hidden;z-index:4}
+.sc-bar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#E8B94A,#6D3FC0);transform-origin:right;transform:scaleX(0)}
+@keyframes scbar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.sc-cap{display:flex;align-items:center;gap:10px;max-width:min(340px,92vw);min-height:50px;background:#fff;color:#1E0B3D;font-weight:800;font-size:1.02rem;line-height:1.5;padding:10px 18px;border-radius:16px;box-shadow:0 16px 36px rgba(0,0,0,.35);margin-top:-30px;position:relative;z-index:6}
+.sc-cap.in{animation:scin .55s cubic-bezier(.2,.8,.2,1)}
+@keyframes scin{from{opacity:0;transform:translateY(12px) scale(.96)}to{opacity:1;transform:none}}
+.sc-ck{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#14B8A6;color:#fff;font-size:.9rem}
+.sc-app{color:var(--gold2,#F5DC8F);font-weight:800;font-size:.98rem;text-decoration:none;border-bottom:1.5px dashed rgba(245,220,143,.6);padding-bottom:1px}
+.sc-app:hover{color:#fff}
+.sc-dots{display:flex;gap:8px}
+.sc-dots button{width:10px;height:10px;padding:0;border:0;border-radius:10px;background:rgba(255,255,255,.35);cursor:pointer;transition:width .3s,background .3s}
+.sc-dots button.on{width:28px;background:var(--gold,#E8B94A)}
+.sc-dots button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+@media(max-width:640px){.sc-phone{width:min(250px,64vw)}.sc-badge{inset-inline-end:0}}
+@media(prefers-reduced-motion:reduce){.sc-badge,.sc-cap.in{animation:none}.sc-img{transition:opacity .2s}.sc-phone{transform:none}}
+
+/* شريط التشجيع على المشاركة */
+.share-band{padding:46px 0;background:linear-gradient(120deg,#2E0B52,#4A1B7E 55%,#6D3FC0);color:#fff;position:relative;overflow:hidden}
+.share-band::before{content:"";position:absolute;inset:-40% auto auto -10%;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(232,185,74,.35),transparent 65%);pointer-events:none}
+.sb-in{display:flex;align-items:center;gap:22px;flex-wrap:wrap;justify-content:center;position:relative}
+.sb-ic{flex:none;display:grid;place-items:center;width:76px;height:76px;border-radius:24px;background:rgba(255,255,255,.12);border:1.5px solid rgba(245,220,143,.6);color:#F5DC8F;animation:sbpulse 2.4s ease-in-out infinite}
+@keyframes sbpulse{0%,100%{box-shadow:0 0 0 0 rgba(232,185,74,.5)}50%{box-shadow:0 0 0 16px rgba(232,185,74,0)}}
+.sb-tx{flex:1 1 320px;min-width:0}
+.sb-tx h2{margin:0 0 6px;font-size:clamp(1.35rem,3.4vw,2rem);color:#fff;line-height:1.4}
+.sb-tx p{margin:0;font-size:1.1rem;color:#E9DEFF;line-height:1.7}
+.sb-btn{display:inline-flex;align-items:center;gap:10px;white-space:nowrap}
+@media(max-width:640px){.sb-in{text-align:center}.sb-btn{width:100%;justify-content:center}}
+@media(prefers-reduced-motion:reduce){.sb-ic{animation:none}}

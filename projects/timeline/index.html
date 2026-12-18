@@ -1,75 +1,17 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>المخطط الزمني | MAHER LAB</title>
-  <meta name="theme-color" content="#0B1F3A">
-  <link rel="stylesheet" href="../../assets/style.css">
-  <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>ميزان Mizan — نسخة الويب | MAHER LAB</title>
+<meta http-equiv="refresh" content="0;url=../../apps/mizan/app/index.html#months">
+<script>location.replace("../../apps/mizan/app/index.html#months");</script>
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#F7F4FC;font-family:Tajawal,system-ui,sans-serif;color:#1E1233;text-align:center}a{color:#4A1B7E;font-weight:800}</style>
+<link rel="stylesheet" href="../../assets/share.css">
 </head>
 <body>
-  <header class="tool-head">
-    <div class="container">
-      <p><a href="../../index.html#projects">&rarr; العودة إلى موقع MAHER LAB</a></p>
-      <h1>المخطط الزمني</h1>
-      <p>أرشيف شهري لراتبك ومصاريفك وادخارك وسداد ديونك، مع تتبّع صندوق الطوارئ والاستثمار والديون على مدى 12 شهراً. تُحفظ بياناتك في متصفحك فقط.</p>
-    </div>
-  </header>
-
-  <main class="container">
-    <div class="tabs"><a href="../salary-calculator/index.html">الحاسبة</a><a class="on" href="index.html" aria-current="page">المخطط الزمني</a></div>
-
-    <section class="panel">
-      <h2 class="sec-title">الإعدادات</h2>
-      <div class="set-grid">
-        <label class="f">أول شهر في الخطة <input type="month" id="start" placeholder="2026-11"></label>
-        <label class="f">حد المصاريف % من الراتب <input type="number" id="expPct" min="0" max="100" step="any"></label>
-        <label class="f">عدد رواتب صندوق الطوارئ <input type="number" id="emN" min="0" step="any"></label>
-        <label class="f">الراتب المرجعي (اختياري) <input type="number" id="ref" min="0" step="any" placeholder="آخر راتب مُدخل"></label>
-        <label class="f">رصيد الطوارئ قبل البداية <input type="number" id="emOpen" min="0" step="any" placeholder="0"></label>
-        <label class="f">هدف الاستثمار (اختياري) <input type="number" id="invGoal" min="0" step="any"></label>
-        <label class="f">رصيد الاستثمار قبل البداية <input type="number" id="invOpen" min="0" step="any" placeholder="0"></label>
-        <label class="f">إجمالي الدين (اختياري) <input type="number" id="debtTotal" min="0" step="any"></label>
-        <label class="f">المسدَّد قبل البداية <input type="number" id="debtOpen" min="0" step="any" placeholder="0"></label>
-      </div>
-      <p class="hint">الخانات الصفراء للإدخال. اكتب أرقام كل شهر في الجدول مباشرة، أو احفظ الشهر من صفحة «الحاسبة» بزر «حفظ هذا الشهر في المخطط الزمني».</p>
-    </section>
-
-    <section class="panel">
-      <h2 class="sec-title">الجدول الشهري</h2>
-      <div class="tbl-wrap"><table class="tl-table" id="tbl"></table></div>
-      <div class="chart-box" id="ch-main"></div>
-      <div class="tools" style="margin-top:14px">
-        <button class="btn" id="csv" type="button">تصدير CSV</button>
-        <button class="btn" onclick="window.print()" type="button">طباعة</button>
-        <button class="btn" id="reset" type="button">مسح كل بيانات المخطط</button>
-      </div>
-    </section>
-
-    <section class="panel">
-      <h2 class="sec-title"><i style="background:#22A06B"></i>صندوق الطوارئ</h2>
-      <p class="hint" style="margin:0 0 12px">الهدف = عدد الرواتب × الراتب المرجعي. الإيداع الشهري من عمود «منها: الطوارئ».</p>
-      <div class="tiles" id="t-em"></div>
-      <div class="chart-box" id="ch-em"></div>
-    </section>
-
-    <section class="panel">
-      <h2 class="sec-title"><i style="background:#5B8DEF"></i>الاستثمار</h2>
-      <p class="hint" style="margin:0 0 12px">الهدف اختياري، وبدونه تظهر النسب المرتبطة به بعلامة "-".</p>
-      <div class="tiles" id="t-inv"></div>
-      <div class="chart-box" id="ch-inv"></div>
-    </section>
-
-    <section class="panel">
-      <h2 class="sec-title"><i style="background:#14B8A6"></i>سداد الديون</h2>
-      <p class="hint" style="margin:0 0 12px">إجمالي الدين اختياري: أدخله ليظهر المتبقي والأشهر المتبقية.</p>
-      <div class="tiles" id="t-debt"></div>
-      <div class="chart-box" id="ch-debt"></div>
-    </section>
-  </main>
-
-  <footer class="site-footer"><div class="container foot"><span class="foot-logo"><img src="../../assets/logo.jpg" alt="شعار MAHER LAB ثلاثي الأبعاد: حرف M مع دورق مخبري" width="170" height="129"></span><span class="foot-text">&copy; <span id="year"></span> MAHER LAB<small>Build. Simplify. Improve.</small></span></div></footer>
-  <script src="timeline.js"></script>
+<p>انتقلت هذه الصفحة إلى <a href="../../apps/mizan/app/index.html#months">ميزان Mizan — نسخة الويب</a>.</p>
+<script src="../../assets/share.js"></script>
 </body>
 </html>

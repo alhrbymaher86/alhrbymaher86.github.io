@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#4A1B7E">
+<title>ميزان Mizan — نسخة الويب | MAHER LAB</title>
+<meta name="description" content="ميزان Mizan: وزّع راتبك بقاعدة 70/20/10، واحفظ أشهرك، وتابع صندوق الطوارئ والاستثمار وسداد الديون. نسخة الويب المجانية، وبياناتك تبقى في متصفحك.">
+<link rel="icon" href="../../../assets/apps/mizan/logo_mark.png">
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="../../../assets/share.css">
+</head>
+<body>
+<header class="appbar">
+  <div class="in">
+    <a class="brand" href="../index.html" aria-label="ميزان Mizan">
+      <img class="mark" src="../../../assets/apps/mizan/logo_mark.png" alt="">
+      <img class="word" src="../../../assets/apps/mizan/wordmark.png" alt="ميزان Mizan">
+    </a>
+    <button class="share-btn" id="shareBtn" type="button" aria-label="مشاركة" title="مشاركة"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg></button>
+    <button class="lang-btn" id="lang" type="button">EN</button>
+    <div class="menu-wrap">
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="القائمة" aria-haspopup="true" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg>
+      </button>
+      <div class="menu" id="menu" role="menu"></div>
+    </div>
+  </div>
+</header>
+
+<main class="shell" id="view" aria-live="polite"></main>
+
+<nav class="nav" aria-label="التنقل">
+  <div class="in" id="nav"></div>
+</nav>
+
+<div id="toast" role="status"></div>
+<dialog id="dlg"></dialog>
+<input type="file" id="importFile" accept="application/json,.json" hidden>
+<noscript><p style="padding:24px;text-align:center">يلزم تفعيل JavaScript لتشغيل ميزان Mizan على الويب.</p></noscript>
+<script src="app.js"></script>
+<script src="../../../assets/share.js" data-fab="0"></script>
+</body>
+</html>

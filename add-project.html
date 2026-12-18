@@ -5,6 +5,7 @@
   <title>إضافة مشروع جديد | MAHER LAB</title>
   <link rel="stylesheet" href="assets/style.css">
   <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<link rel="stylesheet" href="assets/share.css">
 </head>
 <body>
   <header class="tool-head"><div class="container">
@@ -32,5 +33,6 @@
     };
     $('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('out').textContent);$('copy').textContent='تم النسخ';}catch(e){}};
   </script>
+<script src="assets/share.js"></script>
 </body>
 </html>
