@@ -23,6 +23,7 @@
       icon: 'assets/apps/mizan/icon.png',
       page: 'apps/mizan/index.html',
       privacy: 'apps/mizan/privacy/index.html',
+      terms: 'apps/mizan/terms/index.html',
       support: 'apps/mizan/support/index.html',
       webVersion: 'apps/mizan/app/index.html',
       /* لقطات تظهر في نافذة «مثال توضيحي» في الصفحة الرئيسية. أضف لكل تطبيق جديد لقطاته وشرحاً قصيراً لكل لقطة */
@@ -86,6 +87,7 @@
     var prvUrl = A ? base + A.privacy : base + 'privacy/index.html';
     var supTxt = A ? 'دعم ' + A.name : 'الدعم';
     var prvTxt = A ? 'خصوصية ' + A.name : 'سياسة الخصوصية';
+    var trmLink = (A && A.terms) ? '<a href="' + base + A.terms + '">بنود ' + A.name + '</a>' : '';
     var h = document.getElementById('site-header');
     if (h) h.innerHTML =
       '<header class="s-header"><div class="s-wrap">' +
@@ -101,7 +103,7 @@
     if (f) f.innerHTML =
       '<footer class="s-footer"><div class="s-wrap s-foot">' +
       '<span>&copy; ' + new Date().getFullYear() + ' MAHER LAB. جميع الحقوق محفوظة.<small>Build. Simplify. Improve.</small></span>' +
-      '<span class="s-links"><a href="' + supUrl + '">' + supTxt + '</a><a href="' + prvUrl + '">' + prvTxt + '</a><a href="mailto:' + SITE.email + '">' + SITE.email + '</a></span>' +
+      '<span class="s-links"><a href="' + supUrl + '">' + supTxt + '</a><a href="' + prvUrl + '">' + prvTxt + '</a>' + trmLink + '<a href="mailto:' + SITE.email + '">' + SITE.email + '</a></span>' +
       '</div></footer>';
     var b = document.getElementById('sTheme');
     if (b) b.addEventListener('click', function () {
